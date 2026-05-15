@@ -1,0 +1,19 @@
+{
+  "name": "cloakbrowser-playwright-esm",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/dashboard.js",
+    "dashboard": "node src/dashboard.js",
+    "hosted-checkout": "node src/hosted-checkout.js",
+    "custom-checkout": "node src/custom-checkout.js",
+    "watch:cdp": "node scripts/watch-cdp-pages.mjs",
+    "chatgpt": "node src/custom-checkout.js",
+    "checkout": "node src/hosted-checkout.js",
+    "fill-chatgpt-checkout": "node src/custom-checkout.js"
+  },
+  "dependencies": {
+    "playwright": "latest"
+  }
+}

@@ -1,0 +1,26 @@
+services:
+  manager:
+    image: cloakhq/cloakbrowser-manager
+    ports:
+      - "127.0.0.1:8180:8080"
+    volumes:
+      - ./cloakprofiles:/data
+    environment:
+      AUTH_TOKEN: ${AUTH_TOKEN:-}
+    restart: unless-stopped
+
+  dashboard:
+    build: .
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - ./artifacts:/app/artifacts
+    environment:
+      DASHBOARD_HOST: 0.0.0.0
+      DASHBOARD_PORT: 3000
+      CLOAK_MANAGER_URL: http://manager:8180
+      PROFILE_ID: ${PROFILE_ID:-}
+      SCREENSHOTS: ${SCREENSHOTS:-true}
+    depends_on:
+      - manager
+    restart: unless-stopped

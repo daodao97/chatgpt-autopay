@@ -1,0 +1,7 @@
+node_modules
+artifacts
+.env
+.DS_Store
+.git
+.venv
+session.json
